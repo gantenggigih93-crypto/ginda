@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sanda ❤️</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f7;
+            color: #333;
+            overflow-x: hidden
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1000px;
+            margin: auto
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(180deg, #ffdde6, #fff5f7)
+        }
+
+        .hero small {
+            letter-spacing: 4px;
+            color: #ff5c8a;
+            font-weight: 700;
+            font-size: 12px
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(48px, 12vw, 90px);
+            color: #d6336c;
+            line-height: 1;
+            margin: 15px 0
+        }
+
+        .hero h1 span {
+            color: #333;
+            font-size: clamp(20px, 5vw, 28px);
+            font-family: 'Poppins';
+            font-weight: 600;
+            display: block;
+            margin-top: 10px
+        }
+
+        .hero p {
+            color: #666;
+            max-width: 500px;
+            line-height: 1.7;
+            font-size: 14px
+        }
+
+        .hero-img {
+            width: min(280px, 75vw);
+            height: min(360px, 95vw);
+            object-fit: cover;
+            border-radius: 25px;
+            border: 8px solid #fff;
+            box-shadow: 0 20px 40px rgba(214, 51, 108, .25);
+            margin: 25px 0;
+            transform: rotate(-2deg)
+        }
+
+        .btn {
+            background: #d6336c;
+            color: #fff;
+            padding: 15px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: 0;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 10px 20px rgba(214, 51, 108, .3)
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: #d6336c;
+            border: 2px solid #d6336c;
+            padding: 13px 26px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .section {
+            padding: 70px 0;
+            text-align: center
+        }
+
+        .section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            color: #d6336c;
+            margin-bottom: 10px
+        }
+
+        .section p.sub {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 35px
+        }
+
+        .count-box {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .count {
+            background: #fff;
+            padding: 20px 10px;
+            border-radius: 18px;
+            min-width: 80px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .06)
+        }
+
+        .count b {
+            font-size: 28px;
+            color: #d6336c;
+            display: block
+        }
+
+        .count span {
+            font-size: 11px;
+            color: #888
+        }
+
+        .surat-box {
+            background: #fff;
+            max-width: 650px;
+            margin: auto;
+            padding: 35px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .08);
+            text-align: left;
+            line-height: 1.9;
+            font-size: 14.5px;
+            display: none
+        }
+
+        .surat-box.show {
+            display: block
+        }
+
+        .surat-box h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: #d6336c;
+            text-align: center;
+            margin-bottom: 15px
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .06);
+            text-align: left
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer;
+            background: #ffe0e8
+        }
+
+        .card p {
+            padding: 14px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555
+        }
+
+        .card p b {
+            color: #d6336c;
+            display: block;
+            margin-bottom: 4px
+        }
+
+        .card.hidden {
+            display: none
+        }
+
+        .footer {
+            padding: 50px 0;
+            text-align: center;
+            background: #d6336c;
+            color: #fff
+        }
+
+        .footer h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 38px
+        }
+
+        #popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .88);
+            display: none;
+            place-items: center;
+            z-index: 999;
+            padding: 20px
+        }
+
+        #popup.show {
+            display: grid
+        }
+
+        #popup img {
+            max-width: 95vw;
+            max-height: 75vh;
+            border-radius: 15px
+        }
+
+        #popup p {
+            color: #fff;
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+            max-width: 85vw
+        }
+
+        #popup span {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #fff;
+            font-size: 35px;
+            cursor: pointer
+        }
+
+        @media(max-width:600px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .card img {
+                height: 150px
+            }
+
+            .count {
+                min-width: 70px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <small>FOR MY LOVE</small>
+            <h1>Gigih & Sanda <span>12 Februari 2023 ❤️</span></h1>
+            <img class="hero-img" src="utama.jpg" alt="Gigih dan Sanda">
+            <p>semua kenangan kita dari awal sampai sekarang.</p>
+            <br>
+            <button class="btn" onclick="document.getElementById('surat').scrollIntoView({behavior:'smooth'})">Buka
+                Surat Buat Kamu 💌</button>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2>Kita Udah Bareng Selama...</h2>
+            <p class="sub">Dari 12 Februari 2023 sampai hari ini</p>
+            <div class="count-box">
+                <div class="count"><b id="dHari">0</b><span>Hari</span></div>
+                <div class="count"><b id="dJam">0</b><span>Jam</span></div>
+                <div class="count"><b id="dMenit">0</b><span>Menit</span></div>
+                <div class="count"><b id="dDetik">0</b><span>Detik</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="surat" style="background:#ffeef2">
+        <div class="container">
+            <h2>Surat Buat Nda</h2>
+            <p class="sub">Klik tombolnya, jangan di-skip ya</p>
+            <button class="btn-outline" id="btnSurat" onclick="bukaSurat()">💌 Klik Untuk Buka Surat</button>
+            <br><br>
+            <div class="surat-box" id="suratBox">
+                <h3>Hai, Nda...</h3>
+                <p>Kalau kamu lagi baca ini, berarti kamu udah mau luangin waktu buat buka website yang aku buat khusus
+                    buat kamu.</p><br>
+                <p>Makasih ya, udah mau nemenin aku dari tanggal <b>12 Februari 2023</b> sampai sekarang. Dari yang
+                    awalnya cuma kenal biasa, sampai sekarang jadi orang yang paling aku sayang.</p><br>
+                <p>Aku tau aku bukan cowok yang paling sempurna. Kadang aku ngeselin, Tapi satu yang pasti, aku selalu berusaha jadi yang terbaik buat
+                    kamu.</p><br>
+                <p>Semua foto di bawah ini adalah bukti kalau kita udah lewatin banyak hal bareng. Ketawa bareng,
+                    berantem dikit, baikan lagi, terus ketawa lagi.</p><br>
+                <p>Nda, jangan bosen ya sama aku. Aku mau kita terus bareng, sampai nanti-nanti lagi.</p><br>
+                <p><b>- Gigih</b><br><small></small></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2>32 Kenangan Kita</h2>
+            <p class="sub">Klik fotonya buat liat lebih besar</p>
+            <div class="gallery" id="gallery"></div>
+            <br>
+            <button class="btn" id="btnMore" onclick="lihatLagi()">Lihat Foto Lainnya 📸</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <h2>Gigih & Sanda</h2>
+            <p style="margin-top:10px;font-size:13px;opacity:.9">12 Februari 2023 - Forever</p>
+            <p style="font-size:12px;margin-top:15px;opacity:.7">Dibuat oleh Gigih paling tampan</p>
+        </div>
+    </footer>
+
+    <div id="popup" onclick="this.classList.remove('show')"><span>&times;</span>
+        <div><img id="popupImg" src="">
+            <p id="popupCap"></p>
+        </div>
+    </div>
+
+    <script>
+        const start = new Date('2023-02-12T00:00:00');
+        function update() {
+            const now = new Date(); const diff = now - start;
+            document.getElementById('dHari').innerText = Math.floor(diff / 86400000);
+            document.getElementById('dJam').innerText = Math.floor(diff / 3600000) % 24;
+            document.getElementById('dMenit').innerText = Math.floor(diff / 60000) % 60;
+            document.getElementById('dDetik').innerText = Math.floor(diff / 1000) % 60;
+        }
+        setInterval(update, 1000); update();
+        function bukaSurat() {
+            document.getElementById('suratBox').classList.add('show');
+            document.getElementById('btnSurat').innerText = 'Udah Kebuka, Baca Sampai Habis Ya 🥰';
+        }
+
+        // --- EDIT KATA-KATA DI SINI AJA, JANGAN EDIT YANG LAIN ---
+        const captions = [
+            "Hari dimana kamu kasih aku kue , dan aku kasih kamu senyum malu-malu.",
+            "Selfie batik pertama kita. Kamu senyum tipis, aku udah jatuh cinta.",
+            "Di SMAN 1 Pringgabaya, tempat semua cerita kita dimulai.",
+            "Duduk santai di pasir, nggak perlu mewah, yang penting bareng kamu.",
+            "Couple putih-putih, pose bole dua jari bukan dua hati.",
+            "Kamu manyun nutupin muka, aku tetep nempel. Dasar bocil SMA.",
+            "Di bawah pohon, kamu pose pipi, aku sibuk makan. Kamu tetep cantik.",
+            "Pulang sekolah bareng, jalan kaki aja rasanya kayak di film.",
+            "Kamu pegang bunga, aku pegang kamu. Eh, kebalik ya?",
+            "Jersey MUTIARA no 25. Di lapangan aku jago, di hati kamu aku kalah.",
+            "Ultahku, yang pertama kali km rayakan.",
+            "Kamu pegang kue, lilinya nyala 2. Tapi yang paling bersinar tetep kamu.",
+            "Kolase air terjun. Ada yang manyun, ada yang nempel pipi. Semuanya aku suka.",
+            "Aku peluk kamu dari belakang di lapangan basket. Kayak prewedding versi SMA.",
+            "Close up di air terjun, kamu nempel di dada aku. Dengerin detak jantungku nggak?",
+            "Kamu pakai kebaya coklat songket. Ini sih calon mantenku, fix.",
+            "Kamu kedip 1 mata, fotonya agak blur, tapi gemesnya nggak blur.",
+            "Manyun bibir pink, baju kuning. Ini foto yang sering jadi wallpaper HP ku.",
+            "Selfie di pinggir laut, bunga merah-merah, kapal-kapal. Tapi yang paling indah tetep kamu.",
+            "Mirror selfie pakai topi bebek kuning. Kita emang pasangan paling random.",
+            "Couple spanyoll dimalam yg indah.",
+            "Photobox kita. Do you think I have forgotten about you? Jawabannya: Nggak pernah.",
+            "Momen aku pasangin cincin ke jari kamu. Ini momen yang nggak akan aku lupain.",
+            "Hitam putih, stiker bendera Spanyol di pipi. Kita emang satu tim.",
+            "Angkatan 33. Kamu rok biru panjang, aku duduk di kursi tumpukan. Kenangan SMA.",
+            "Last Ceremony. Kamu pakai kacamata item, nempel di bahu aku.",
+            "Selfie kamu hijab coklat, aku gigit jari. Foto andalan kita berdua.",
+            "Di lift pakai topi koboy, pose kaget bareng. Kita emang pasangan kalcer.",
+            "Kamu sandar di bahu aku, sore-sore.disenja yang Tenang, damai,+ ada kamu.",
+            "Last Ceremony siang di lapangan basket hari terakhir kita disekolah.",
+            "Last Ceremony malam, kamu pose telepon-teleponan. Masih cantik walaupun malam.",
+            "Boncengan motor malam-malam baju Spanyol. Penutup yang pas buat cerita kita, tapi cerita kita nggak akan tamat."
+        ];
+
+        const gal = document.getElementById('gallery');
+        for (let i = 1; i <= 32; i++) {
+            const card = document.createElement('div');
+            card.className = 'card' + (i > 6 ? ' hidden' : '');
+            const img = document.createElement('img');
+            img.src = `foto${i}.jpg`;
+            img.alt = `Kenangan ${i}`;
+            img.onclick = () => { document.getElementById('popupImg').src = img.src; document.getElementById('popupCap').innerText = captions[i - 1]; document.getElementById('popup').classList.add('show'); };
+            const p = document.createElement('p');
+            p.innerHTML = `<b>Kenangan ${i}</b>${captions[i - 1]}`;
+            card.appendChild(img); card.appendChild(p); gal.appendChild(card);
+        }
+        let shown = 6;
+        function lihatLagi() {
+            shown += 12;
+            document.querySelectorAll('.gallery .card').forEach((c, idx) => { if (idx < shown) c.classList.remove('hidden'); });
+            if (shown >= 32) document.getElementById('btnMore').innerText = 'Udah Semua, Itu Semua Kenangan Kita ❤️';
+        }
+    </script>
+</body>
+
+</html>
